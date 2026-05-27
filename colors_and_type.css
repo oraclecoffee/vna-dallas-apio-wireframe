@@ -1,0 +1,211 @@
+/* ==========================================================================
+   Sketchwood Design System
+   Monochromatic sketch-wireframe tokens for early-stage Oracle APEX / JET
+   prototyping. Everything intentionally lo-fi: pencil-on-paper feel,
+   Comic Sans for warmth, no color decisions until later.
+   ========================================================================== */
+
+:root {
+  /* --------------------------------------------------------------------------
+     COLOR — pure monochrome. The whole point of sketch fidelity is to
+     defer color decisions. Pretend this is a pencil on a notepad.
+     -------------------------------------------------------------------------- */
+
+  /* Paper (backgrounds) */
+  --paper:        #fbfaf6;   /* warm off-white, like a legal pad */
+  --paper-dim:    #f3f1ea;   /* slightly tinted, for surfaces sitting on paper */
+  --paper-edge:   #ebe7dc;   /* page edge / divider */
+
+  /* Ink (foregrounds) */
+  --ink:          #1a1a1a;   /* primary stroke / text */
+  --ink-2:        #3d3d3d;   /* secondary stroke / text */
+  --ink-3:        #6b6b6b;   /* tertiary — captions, helper text */
+  --ink-4:        #9a9a9a;   /* placeholder, disabled */
+  --ink-5:        #c8c5bc;   /* faintest — sketch grid, low-contrast borders */
+
+  /* Marker (the ONE accent — only for hand-marked annotations) */
+  --marker:       #1a1a1a;   /* in monochrome mode the marker IS ink */
+  --highlight:    #fff39a;   /* yellow highlighter — for "TODO" / annotations only */
+  --redline:      #c84545;   /* red pen — for redlines / errors only */
+
+  /* Semantic (intentionally muted; sketches don't shout) */
+  --fg:           var(--ink);
+  --fg-muted:     var(--ink-3);
+  --fg-faint:     var(--ink-4);
+  --bg:           var(--paper);
+  --bg-raised:    var(--paper-dim);
+  --border:       var(--ink);          /* sketch borders ARE the ink stroke */
+  --border-faint: var(--ink-5);
+
+  /* --------------------------------------------------------------------------
+     TYPE — Comic Sans for everything (the sketch vibe), with a hand-drawn
+     display option for big moments. We fall back to web-safe stacks because
+     Comic Sans MS ships with most OSes; Comic Neue is the Google Fonts
+     replacement we load in fonts/.
+     -------------------------------------------------------------------------- */
+
+  --font-sketch:    "Comic Sans MS", "Comic Neue", "Chalkboard SE", system-ui, sans-serif;
+  --font-display:   "Caveat", "Comic Sans MS", "Comic Neue", cursive;   /* big handwritten headlines */
+  --font-mono:      "Courier Prime", "Courier New", ui-monospace, monospace;  /* type-y bits, code, IDs */
+
+  /* Type scale — generous, because sketches are read at arm's length */
+  --fs-display: 56px;
+  --fs-h1:      40px;
+  --fs-h2:      30px;
+  --fs-h3:      22px;
+  --fs-body:    16px;
+  --fs-small:   14px;
+  --fs-caption: 12px;
+
+  --lh-tight:   1.15;
+  --lh-snug:    1.3;
+  --lh-body:    1.55;
+  --lh-loose:   1.7;
+
+  --fw-regular: 400;
+  --fw-bold:    700;
+
+  /* --------------------------------------------------------------------------
+     STROKE — sketch lines have thickness and slight wobble.
+     -------------------------------------------------------------------------- */
+
+  --stroke-hair:  1px;
+  --stroke-thin:  1.5px;
+  --stroke:       2px;
+  --stroke-bold:  3px;
+  --stroke-heavy: 4px;
+
+  /* Hand-drawn corners aren't actually round. Use small radii so it
+     feels "approximately rectangular, drawn freehand." */
+  --radius-sm:  3px;
+  --radius:     6px;
+  --radius-lg:  10px;
+  --radius-pill: 999px;
+
+  /* --------------------------------------------------------------------------
+     SPACING — chunky, generous. Sketches breathe.
+     -------------------------------------------------------------------------- */
+
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+
+  /* --------------------------------------------------------------------------
+     SHADOW — sketches don't really have shadows, but a soft pencil
+     under-shade reads as "this thing is on top of the paper".
+     -------------------------------------------------------------------------- */
+
+  --shadow-sketch: 2px 3px 0 rgba(26,26,26,0.18);
+  --shadow-sketch-lg: 4px 6px 0 rgba(26,26,26,0.22);
+  --shadow-paper: 0 1px 0 var(--ink-5), 0 8px 24px rgba(26,26,26,0.06);
+
+  /* --------------------------------------------------------------------------
+     SKETCH MOTIFS — wobbles, dashes, hatching. Use as background images
+     or border-image where appropriate.
+     -------------------------------------------------------------------------- */
+
+  --dash-border:   2px dashed var(--ink);
+  --hatch-fill:    repeating-linear-gradient(
+                     45deg,
+                     transparent 0 4px,
+                     var(--ink-5) 4px 5px
+                   );
+  --notebook-rule: repeating-linear-gradient(
+                     to bottom,
+                     transparent 0 31px,
+                     var(--ink-5) 31px 32px
+                   );
+  --grid-paper:    linear-gradient(var(--ink-5) 1px, transparent 1px) 0 0 / 24px 24px,
+                   linear-gradient(90deg, var(--ink-5) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+
+/* ==========================================================================
+   Semantic element styles — apply these directly to tags so authors
+   can write plain HTML and get the look for free.
+   ========================================================================== */
+
+html, body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sketch);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-bold);
+  margin: 0 0 var(--space-4);
+  letter-spacing: 0.5px;
+}
+
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+h4 { font-size: var(--fs-body); font-family: var(--font-sketch); text-transform: uppercase; letter-spacing: 1.5px; }
+
+p {
+  margin: 0 0 var(--space-4);
+  text-wrap: pretty;
+}
+
+small, .caption {
+  font-size: var(--fs-caption);
+  color: var(--ink-3);
+}
+
+code, kbd, pre, .mono {
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+hr {
+  border: none;
+  border-top: var(--stroke) solid var(--ink);
+  margin: var(--space-5) 0;
+  /* Slight wobble: a real sketch line isn't perfectly straight */
+  transform: rotate(-0.3deg);
+}
+
+/* The "drawn box" — apply to any container to get the sketch frame look */
+.sketch-box {
+  border: var(--stroke) solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper);
+  padding: var(--space-4);
+  /* Subtle skew so corners don't look perfectly square */
+  box-shadow: var(--shadow-sketch);
+}
+
+.sketch-box--dashed { border-style: dashed; }
+.sketch-box--hatch  { background: var(--hatch-fill), var(--paper); }
+
+/* The "scribble underline" — for emphasis */
+.scribble {
+  background-image: linear-gradient(transparent 60%, var(--highlight) 60%);
+  padding: 0 2px;
+}
+
+/* The "redline" — annotation marker */
+.redline {
+  color: var(--redline);
+  font-family: var(--font-display);
+  text-decoration: underline wavy var(--redline);
+}

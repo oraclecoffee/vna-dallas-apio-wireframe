@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+.thumbnail
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Node (not used, but just in case)
+node_modules/
+npm-debug.log*
+
+# Local-only paste dump from the design tool
+# (uncomment if you don't want screenshots in the repo)
+# uploads/

@@ -1,0 +1,6 @@
+/* Web font fallbacks for the sketch aesthetic.
+   Comic Sans MS ships with macOS / Windows; we load Comic Neue from
+   Google Fonts as the cross-platform fallback, plus Caveat for
+   handwritten display moments and Courier Prime for the mono slot. */
+
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;400;700&family=Caveat:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap');
